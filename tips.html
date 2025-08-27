@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesotho Hub - Business Tips</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c5aa0;
+            --secondary: #4caf50;
+            --accent: #ff9800;
+            --light: #f9f9f9;
+            --dark: #333;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent);
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('tips.jpg') no-repeat center center/cover;
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        /* Tips Section */
+        .tips-container {
+            margin-bottom: 2rem;
+        }
+        
+        .tip-card {
+            display: flex;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .tip-icon {
+            background: var(--primary);
+            color: white;
+            width: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        
+        .tip-content {
+            padding: 1.5rem;
+            flex: 1;
+        }
+        
+        .tip-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* FAQ Section */
+        .faq-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1.5rem;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Resources */
+        .resources-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .resource-list {
+            list-style: none;
+        }
+        
+        .resource-list li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .resource-list li:before {
+            content: "•";
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .resource-list a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .resource-list a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            margin: 1rem 0;
+        }
+        
+        .social-links a {
+            color: white;
+            margin: 0 0.5rem;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--accent);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: left 0.3s;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 1.5rem 0;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .tip-card {
+                flex-direction: column;
+            }
+            
+            .tip-icon {
+                width: 100%;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"><i class="fas fa-tractor"></i> Lesotho Hub</div>
+                <button class="hamburger" id="hamburger">☰</button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="business.html">Business</a></li>
+                    <li><a href="about us.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="tips.html" class="active">Tips</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1>Business Tips for Farmers</h1>
+    </div>
+
+    <div class="container">
+        <!-- Tips Section -->
+        <div class="tips-container">
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="tip-content">
+                    <h3>Pricing Strategies</h3>
+                    <p>Research market prices for your products and set competitive yet profitable prices. Consider your costs of production, time, and effort when pricing your goods. Seasonal pricing adjustments can help maximize profits during peak seasons.</p>
+                </div>
+            </div>
+            
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <div class="tip-content">
+                    <h3>Marketing Your Products</h3>
+                    <p>Use high-quality photos to showcase your products. Tell your farm's story to connect with customers. Highlight what makes your products unique, such as organic practices, heirloom varieties, or special production methods. Use social media to reach a wider audience.</p>
+                </div>
+            </div>
+            
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <div class="tip-content">
+                    <h3>Delivery & Packaging</h3>
+                    <p>Ensure products are properly packaged to maintain freshness during transport. Use sustainable packaging materials when possible. Clearly communicate delivery timelines and methods to customers. Consider offering delivery options to reach more customers.</p>
+                </div>
+            </div>
+            
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <div class="tip-content">
+                    <h3>Customer Relationships</h3>
+                    <p>Build lasting relationships with your customers through excellent service and communication. Respond promptly to inquiries and address any concerns. Consider offering loyalty programs or special offers for returning customers. Ask for feedback to improve your products and services.</p>
+                </div>
+            </div>
+            
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="tip-content">
+                    <h3>Diversification</h3>
+                    <p>Consider diversifying your product range to appeal to more customers. Value-added products like jams, preserves, or prepared foods can increase revenue streams. Seasonal products can help maintain customer interest year-round. Explore niche markets for specialty products.</p>
+                </div>
+            </div>
+            
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="tip-content">
+                    <h3>Digital Presence</h3>
+                    <p>Maintain an active presence on Lesotho Hub by regularly updating your product listings. Consider using social media to promote your farm and products. Share updates about your farming practices, new products, or special offers. Use email newsletters to keep customers informed.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FAQ Section -->
+        <div class="faq-container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <div class="faq-question">How do I set up my farmer profile on Lesotho Hub?</div>
+                <p>To set up your profile, register on our platform, provide information about your farm, upload quality photos of your products, and set your prices. Our support team can assist you through the process.</p>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">What are the fees for using Lesotho Hub?</div>
+                <p>We charge a small commission on each sale made through our platform. There are no upfront fees or subscription costs. Our goal is to make the platform accessible to all farmers in Lesotho.</p>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">How do I handle delivery of my products?</div>
+                <p>You can arrange delivery directly with your customers. Many farmers offer delivery within their local area for an additional fee. For longer distances, consider using courier services or arrange pickup points.</p>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">How can I improve my product visibility?</div>
+                <p>Use high-quality photos, detailed descriptions, and competitive pricing. Regularly update your product listings and consider offering seasonal specials. Encourage satisfied customers to leave reviews.</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h3>Lesotho Hub</h3>
+                <p>Connecting farmers and buyers throughout Lesotho</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <p>&copy; 2023 Lesotho Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
